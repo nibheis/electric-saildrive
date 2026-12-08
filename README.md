@@ -40,3 +40,15 @@ VESC's ESP32 is able to start power on (+12V) both CAN and NMEA2000 bus, and to 
 There is a button on the FlexBall throttle handle, when pressed the ESP32 notifies the SPM32 (via a CAN REQUEST message) and SPM32 toggles the maximum input power between momentary max (default) to continuous max ('eco' mode).
 
 <img src="./images/os-osh-logo.png" style="width: 50%; height: 50%">
+
+## Project and licensing
+
+This project is part of the work produced by **emmi-marine.org**, a non-profit association under French law.
+
+Different licenses apply to the different kinds of work in this repository:
+
+- **Software and VESC configuration:** **GNU GPL-3.0**. This covers the J1939 explorer and the VESC `.lbm` scripts, `.xml` configuration files, and scripts. See [LICENSE_SOFTWARE](LICENSE_SOFTWARE), [VESC/LICENSE](VESC/LICENSE), and [J1939/explorer/LICENSE](J1939/explorer/LICENSE).
+- **Hardware designs developed by emmi-marine:** **CERN Open Hardware Licence Version 2 — Strongly Reciprocal (CERN-OHL-S)**. See [LICENSE_HARDWARE](LICENSE_HARDWARE) and the license copies in [components/shaft/LICENSE](components/shaft/LICENSE) and [components/saildrive/LICENSE](components/saildrive/LICENSE).
+- **Documentation:** **Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)**. See [LICENSE_DOCUMENTATION](LICENSE_DOCUMENTATION).
+
+These licenses apply only to work created for this project. Third-party datasheets, manuals, drawings, and other external materials are not relicensed by this project and remain subject to their original licenses and copyright notices.
