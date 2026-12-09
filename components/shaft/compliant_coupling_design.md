@@ -15,7 +15,8 @@ Modelled in **SolidCraft** (not FreeCAD).
 
 ## 1. Why a jaw/star coupling
 
-- Compact and flat: the whole coupling is **Ø36 × 34 mm** in the 40 mm gap.
+- Compact and flat: the whole coupling is **Ø42 × 24 mm** in the 40 mm gap, with a
+  continuous, flush Ø42 outer face (no faceted tooth flanks).
 - Cheap to make: two simple turned + milled parts (or a single print), and a moulded/
   printed elastomer spider — a well‑understood, low‑part‑count compliant joint.
 - The TPU spider is loaded in **compression/shear between the jaws**, which is the
@@ -46,8 +47,12 @@ how they go together.
 
 Common to both halves:
 
-- Outside diameter **Ø36**, jaw‑band axial length **18 mm**, flange **8 mm**.
-- **6 jaws**, each **18°** wide, jaw inner bore **Ø22.4** (r 11.2), jaw tips at r 18.
+- Outside diameter **Ø42**, jaw‑band axial length **14 mm**, flange **5 mm**.
+- **6 jaws**, each **18°** wide, jaw inner bore **Ø22.4** (r 11.2), jaw tips at r 21.
+- The jaw outer faces are a **true Ø42 cylinder**, flush with the flange outer face, so the
+  whole outer profile is smooth (built as a Ø42 cylinder with the jaw gaps cut out, not as
+  faceted extrusions). Jaw roots carry an **R1.5 fillet** where they meet the flange.
+- No fillet is added on the spline side (left for the machinist / to suit the mating bore).
 
 | Feature | Half_9T | Half_13T |
 |---|---|---|
@@ -58,9 +63,11 @@ Common to both halves:
 | Root Ø | 11.1125 | 15.648 |
 | Spline length | 20 | 20 |
 | Jaw phase | 0°, 60°, … | 30°, 90°, … |
-| Bounding box | Ø36 × 46 mm | Ø36 × 46 mm |
-| Volume | 14.53 cm³ | 16.05 cm³ |
-| Mass (steel 7.8) | ≈113 g | ≈125 g |
+| Bounding box | Ø42 × 39 mm | Ø42 × 39 mm |
+| Volume | 14.18 cm³ | 15.70 cm³ |
+| Mass (steel 7.8) | ≈111 g | ≈123 g |
+
+Spline dimensions are unchanged from the first model (major/pitch/root and lengths above).
 
 Spider:
 
@@ -70,10 +77,11 @@ Spider:
 | Teeth | 12, each 10° wide |
 | Tooth phase | 15°, 45°, … |
 | Hub | Ø21 (r 10.5) |
-| Thickness (axial) | 18 mm |
-| Bounding box | ≈Ø33.5 (peaks at tooth centres Ø34) × 18 mm |
-| Volume | 9.6 cm³ |
-| Mass (TPU ~1.2) | ≈11.5 g |
+| Thickness (axial) | 14 mm |
+| Tooth fillets | R1.5 at roots, R1.0 at tips |
+| Bounding box | ≈Ø33.1 × 14 mm |
+| Volume | 7.52 cm³ |
+| Mass (TPU ~1.2) | ≈9.0 g |
 
 Spline dimension derivations are in `spline_male_9T_16-32_class5.md` and
 `spline_male_13T_m1.36_class5.md`.
@@ -83,9 +91,10 @@ Spline dimension derivations are in `spline_male_9T_16-32_class5.md` and
 ## 4. How the three parts mesh (assembly)
 
 - Combined jaws: Half_9T at 0°/60°/… and Half_13T at 30°/90°/… give **one jaw every 30°**.
-  The **12 gaps** are centred at 15°/45°/…, each **12° wide**.
-- Spider teeth (10° wide) sit in those gaps → **≈1° clearance each side** (≈0.25 mm at
-  r ≈ 14.4 mm). This clearance and the TPU compression are the compliance.
+  The **12 gaps** are centred at 15°/45°/…, each **12° usable width** where a through spider
+  tooth clears both halves at once.
+- Spider teeth (10° wide) sit in those gaps → **≈1° clearance each side** (≈0.25 mm at the
+  r ≈ 14–16 mm contact band). This clearance and the TPU compression are the compliance.
 
 Assembly:
 
@@ -96,9 +105,10 @@ Assembly:
    slide its male spline into the limiter. Its 30° jaw offset — present after the flip —
    makes its jaws fall into the 9T gaps and the spider teeth line up automatically.
 
-Axial stack inside the 40 mm gap: **flange 8 + jaw band 18 + flange 8 = 34 mm**, leaving
-≈3 mm each side. The **20 mm splines protrude outside the gap** into each machine's
-internal spline.
+Axial stack inside the 40 mm gap: **flange 5 + jaw/spider band 14 + flange 5 = 24 mm**,
+leaving ≈8 mm each side as axial placement/clearance allowance (the halves are located on
+their shafts, not by butting the housings). The **20 mm splines protrude outside the gap**
+into each machine's internal spline.
 
 There is **no central pilot**: the involute splines and the spider self‑centre under
 torque, and the spider hub floats freely in the Ø22.4 jaw bore. Add **0.5 × 30–45°
@@ -130,20 +140,28 @@ SLS/MJF TPU is ideal; FDM TPU works with a direct‑drive printer, slow. Print t
 
 ## 6. Strength and compliance (estimates)
 
-Sizing torque used: motor **Tmax = 94 N·m** (10 s peak); nominal 34 N·m. The *governing*
-value will be the **limiter slip torque** once known (open item §8).
+Sizing torque used: motor **Tmax = 94 N·m** (10 s peak); nominal 34 N·m. The maximum torque
+at the limiter is **96.7 N·m** in the diesel line (3YM30AE 78 N·m × 1.24 clutch, upstream of
+the limiter) and **94 N·m** in the electric line (motor direct, no clutch). A **max slip of
+100 N·m** is proposed: it clears both cases (+3.4 % over diesel, +6.4 % over the motor) and
+keeps the SD25 at the duty it was rated for. The coupling is sized at the 94 N·m motor peak,
+so it is never pushed past its own prime mover.
 
 Spider bearing pressure, `p = T / (η·N·rc·h·L)` with η ≈ 0.75 sharing, N = 12 loaded
-faces, rc ≈ 14.1 mm, contact height h ≈ 17 − 11.2 = 5.8 mm, L = 18 mm:
+faces, rc ≈ 14.1 mm, contact height h ≈ 17 − 11.2 = 5.8 mm, **L = 14 mm**:
 
-- Nominal p ≈ **7 MPa** at 94 N·m; shock/one‑sided loading ≈ **10–14 MPa**.
+- Nominal p ≈ **9 MPa** at 94 N·m; shock/one‑sided loading ≈ **13–18 MPa**. (The 14 mm jaw
+  is shorter than the first model's 18 mm, so pressure rises ~1.3×, but the contact radius
+  is unchanged — the Ø42 growth is in the flange, not the contact band. Still comfortable
+  for TPU.)
 - TPU 95A tolerates this with margin at the small strains involved; this is the
   comfortable regime for a jaw‑coupling spider.
 
-Jaw root bending, `σ = F·L/(2·w_t²)`, F ≈ 1080 N per jaw, w_t = rc·18° ≈ 4.55 mm:
+Jaw root bending, `σ = F·L/(2·w_t²)`, F ≈ 1080 N per jaw, w_t = rc·18° ≈ 4.5 mm, **L = 14 mm**:
 
-- σ ≈ **470 MPa** at 94 N·m. Safe in **1.2709** (Rp0.2 ≈ 1800 MPa → SF ≈ 3.8); OK in
-  **17‑4PH H900** (Rp0.2 ≈ 1170 MPa → SF ≈ 1.65 at the 10 s peak; fine at nominal).
+- σ ≈ **365 MPa** at 94 N·m (the shorter jaw lowers the bending moment). Safe in **1.2709**
+  (Rp0.2 ≈ 1800 MPa → SF ≈ 4.9); OK in **17‑4PH H900** (Rp0.2 ≈ 1170 MPa → SF ≈ 3.2 at the
+  10 s peak; fine at nominal).
 
 Splines: the **9T is the strength‑critical feature** (root Ø11.11 → τ ≈ 349 MPa at
 94 N·m, SF ≈ 3 in 1.2709); the 13T is larger and less critical.
@@ -158,16 +176,17 @@ enough to cover the ≈0.1–0.3 mm / ≈0.1–0.5° alignment uncertainty in
 ## 7. Clearances / fits
 
 - Splines: **class 5** per the spline procedure docs; spline lead‑in chamfers 0.5 × 30–45°.
-- Jaw ↔ spider: ≈1° (≈0.25 mm) per flank; spider tip r 17 vs jaw tip r 18 (**1 mm**
-  radial); spider hub Ø21 vs jaw bore Ø22.4 (**0.7 mm**).
-- Axial: 34 mm stack in the 40 mm gap (≈3 mm each side); spider thickness = jaw band so it
-  is located by the two flange faces.
+- Jaw ↔ spider: ≈1° (≈0.25 mm) per flank; spider tip r 17 vs jaw OD r 21 (**≈4 mm**
+  radial clearance); spider hub Ø21 vs jaw bore Ø22.4 (**0.7 mm**).
+- Axial: **24 mm** stack in the 40 mm gap (≈8 mm each side); spider thickness = jaw band
+  (14 mm) so it is located by the two flange faces.
 
 ---
 
 ## 8. Open items (confirm before cutting metal)
 
-1. **Limiter slip torque** — sets the real spider sizing/hardness and peak jaw stress.
+1. **Limiter slip torque** — 100 N·m max proposed (see §6); confirm the actual limiter
+   setting and band (holds ≥ ~100, slips ~110–115 N·m).
 2. **Mating internal‑spline engagement depth** — 20 mm male assumed; confirm the motor
    H1 9T bore depth and the limiter 13T bore depth.
 3. **Axial retention of each half** — no central bolt modelled. Provide retention
@@ -182,9 +201,15 @@ enough to cover the ≈0.1–0.3 mm / ≈0.1–0.5° alignment uncertainty in
 
 ## 9. Verification (SolidCraft measurements)
 
-- Half_9T: major Ø15.875, root Ø11.1125; bbox Ø36 × 46 mm; 14.53 cm³.
-- Half_13T: major Ø18.3, pitch Ø17.689, root Ø15.648; bbox Ø36 × 46 mm; 16.05 cm³.
-- Spider_TPU: tip r 17 (Ø34 at tooth centres), hub Ø21, 12 teeth × 10°, 18 mm thick; 9.6 cm³.
+- Half_9T: major Ø15.875, root Ø11.1125; bbox **Ø42 × 39 mm**; **14.18 cm³**; R1.5 jaw roots.
+- Half_13T: major Ø18.3, pitch Ø17.689, root Ø15.648; bbox **Ø42 × 39 mm**; **15.70 cm³**;
+  R1.5 jaw roots.
+- Spider_TPU: tip r 17 (Ø34 at tooth centres), hub Ø21, 12 teeth × 10°, **14 mm** thick,
+  R1.5 roots / R1.0 tips; bbox **≈Ø33.1 × 14 mm**; **7.52 cm³**.
+
+All three STEP files were re‑imported into a clean document and measured to match the
+numbers above, confirming the exported geometry (the round‑trip is the check that no stale
+tab was saved).
 
 ---
 
@@ -192,3 +217,9 @@ enough to cover the ≈0.1–0.3 mm / ≈0.1–0.5° alignment uncertainty in
 
 - **2025‑12‑09** — First SolidCraft model: Half_9T, Half_13T, Spider_TPU; STEP exported;
   geometry and strengths as above. Open items §8 outstanding.
+- **2026‑12‑09** — Redesign to fit the Ø42 torque‑limiter envelope: flange **8 → 5 mm**,
+  jaw band **18 → 14 mm**, OD **Ø36 → Ø42**; jaw outer faces rebuilt as a **true Ø42
+  cylinder** (removes the faceted tooth flanks), **R1.5** jaw‑root fillets on both halves,
+  spider thinned **18 → 14 mm** with **R1.5** root / **R1.0** tip fillets. Stack in the
+  40 mm gap now **24 mm**. Volumes: Half_9T 14.18 cm³, Half_13T 15.70 cm³, spider 7.52 cm³.
+  All three STEPs re‑imported and measured to the above.
