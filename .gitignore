@@ -1,3 +1,9 @@
 # Notes locales non versionnées
 serrage_m10.md
 bouchon_m10.md
+
+# Verrous des fichiers de conception SolidCraft ouverts dans l'app
+.~*.lock
+
+# Generated mesh exports (re-export from the .sc/.step)
+components/shaft/coupling_*.stl
