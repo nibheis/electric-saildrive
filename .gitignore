@@ -7,3 +7,6 @@ bouchon_m10.md
 
 # Generated mesh exports (re-export from the .sc/.step)
 components/shaft/coupling_*.stl
+
+# Backup files (*.bak anywhere in the tree)
+*.bak
